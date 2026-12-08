@@ -63,18 +63,18 @@ input,textarea,select{width:100%;padding:12px;border:1px solid var(--bd);border-
 <li>Expédition <b>à partir de 20 kg</b>.</li>
 <li>Transport vers la France : <b>1 000 F le kilo</b>, à payer en France, à la livraison.</li>
 <li>Les <b>cartons</b> (15 kg maximum) et les <b>étiquettes autocollantes</b> sont à votre charge, à payer en France avec le transport.</li>
-<li>Livraison de la gare de Bassam (Treichville) à l’agence d’envoi : <b>3 000 F par taxi</b>, à payer avec votre commande (en plus du transport de Bonoua à Abidjan). Pour les grosses quantités, nous vous confirmons le prix sur WhatsApp.</li>
+<li>Livraison de la gare de Bassam (Treichville) à l’agence d’envoi : <b>3 000 F par taxi</b>, à payer avec votre commande. Pour les grosses quantités, nous vous confirmons le prix sur WhatsApp.</li>
 <li>L’attiéké est expédié <b>sur demande</b> : écrivez-nous sur WhatsApp.</li>
 <li>Dites-nous où nous livrer <b>la veille de l’envoi</b> : vous pouvez ainsi déposer votre colis rapidement avant l’heure limite.</li>
 </ul></div>
 
 <h2>Conditions de commande</h2>
 <div class="card"><ul style="margin:0;padding-left:18px;font-size:.92rem">
-<li>À Bonoua et à Abidjan, vous versez <b>la moitié du montant de votre commande</b> (transport compris) pour la valider. Le reste se paie à la livraison.</li>
+<li>À Bonoua et à Abidjan, vous versez <b>la moitié du montant de votre commande</b> pour la valider. Le reste se paie à la livraison.</li>
 <li>Pour les autres villes de Côte d’Ivoire et les autres pays, vous versez <b>la totalité</b> du montant pour valider votre commande.</li>
-<li>Pour la France, vous versez <b>la totalité</b> pour valider : votre colis + le transport Bonoua → Abidjan + 3 000 F de livraison de la gare de Bassam à l’agence d’envoi. Le kilo, les cartons et les étiquettes se paient en France.</li>
+<li>Pour la France, vous versez <b>la totalité</b> pour valider : votre colis + 3 000 F de livraison de la gare de Bassam à l’agence d’envoi. Le kilo, les cartons et les étiquettes se paient en France.</li>
 <li>La livraison de la gare de Bassam (Treichville) à l’agence d’envoi se fait par taxi (3 000 F) ou, pour les grosses quantités, par cargo ou fourgonnette. Nous fixons ces frais selon la quantité de votre colis et nous vous les confirmons sur WhatsApp.</li>
-<li>La préparation est organisée depuis Bonoua, puis les produits sont acheminés vers Abidjan : <b>1 000 F par sac</b> (ou par lot), ajouté automatiquement au total.</li>
+<li>Le transport de Bonoua à la gare de Bassam (Treichville) coûte <b>1 000 F par sac</b>. Cette somme n’est pas ajoutée au total : nous vous la confirmons sur WhatsApp.</li>
 <li>Les frais de livraison à Abidjan sont calculés selon la zone.</li>
 <li>Le dépôt se paie par <b>Wave ou Orange Money</b> au <b>07 13 42 71 07</b>.</li>
 </ul></div>
@@ -103,7 +103,7 @@ input,textarea,select{width:100%;padding:12px;border:1px solid var(--bd);border-
 <small id="trs" style="display:block;color:var(--mut);margin:2px 0 6px"></small>
 <p id="sum"></p>
 <p id="dep" style="font-weight:700;color:var(--ac);margin:6px 0 0"></p>
-<div id="exp" class="card" style="display:none;font-size:.9rem;margin-top:10px">✈️ <b>Expédition vers la France (à partir de 20 kg) :</b> vous versez maintenant la totalité : votre colis, le transport de Bonoua à Abidjan et la livraison de la gare de Bassam à l’agence d’envoi (3 000 F par taxi ; pour les grosses quantités, nous vous confirmons le prix sur WhatsApp). Le transport vers la France (1 000 F le kilo), les cartons (15 kg maximum) et les étiquettes autocollantes se paient en France, à la livraison.<div id="expg" style="margin-top:8px;font-weight:700"></div></div>
+<div id="exp" class="card" style="display:none;font-size:.9rem;margin-top:10px">✈️ <b>Expédition vers la France (à partir de 20 kg) :</b> vous versez maintenant la totalité : votre colis et la livraison de la gare de Bassam à l’agence d’envoi (3 000 F par taxi ; pour les grosses quantités, nous vous confirmons le prix sur WhatsApp). Le transport vers la France (1 000 F le kilo), les cartons (15 kg maximum) et les étiquettes autocollantes se paient en France, à la livraison.<div id="expg" style="margin-top:8px;font-weight:700"></div></div>
 <button class="go" id="go">Envoyer ma commande sur WhatsApp</button>
 <div id="err"></div>
 <div id="fb" class="card" style="display:none;margin-top:14px"></div>
@@ -185,12 +185,11 @@ var $ = function(i){return document.getElementById(i)};
 var fmt = function(n){return n.toLocaleString("fr-FR")+" FCFA"};
 
 function expTxt(){return "Expédition France : le kilo (1 000 F), les cartons et les étiquettes se paient en France. Livraison de la gare de Bassam à l’agence : 3 000 F par taxi, ou montant confirmé par nous sur WhatsApp selon la quantité (cargo ou fourgonnette).";}
-var TR_SAC = 1000, LIV_AGENCE = 3000;
+var LIV_AGENCE = 3000;
 function depot(t){var d=$("dest").value;
   if(d==="Bonoua"||d==="Abidjan")return {a:Math.round(t/2), x:" (la moitié du montant)"};
-  if(d==="France")return {a:t+LIV_AGENCE, x:" (totalité : colis + transport + livraison de la gare de Bassam à l’agence, 3 000 F par taxi ; ce montant est confirmé par nous sur WhatsApp selon la quantité du colis)"};
+  if(d==="France")return {a:t+LIV_AGENCE, x:" (totalité : colis + livraison de la gare de Bassam à l’agence, 3 000 F par taxi ; ce montant est confirmé par nous sur WhatsApp selon la quantité du colis)"};
   return {a:t, x:" (totalité)"};}
-function nbSacs(){var s=0;LIG.forEach(function(x){s+=(qte[x.id]||0)*(x.s===undefined?1:x.s);});return s;}
 function draw(){
   $("list").innerHTML = PRODUITS.map(function(g){
     return '<div class="card"><div class="p"><div class="ic">'+(g.img?'<img src="'+g.img+'" alt="" style="width:100%;height:100%;object-fit:cover">':g.ic)+'</div><div class="inf"><b>'+g.nom+'</b><small>'+g.d+'</small></div></div>'+
@@ -198,8 +197,7 @@ function draw(){
   }).join("");
   var t = 0, l = [];
   LIG.forEach(function(x){var n=qte[x.id]||0; if(n){t+=n*x.p; l.push(n+" × "+x.n);}});
-  var ns = $("dest").value==="Bonoua" ? 0 : nbSacs(), tr = ns*TR_SAC; t += tr;
-  $("trs").textContent = ns ? "dont transport Bonoua → Abidjan : "+fmt(tr)+" ("+ns+" sac"+(ns>1?"s":"")+" × 1 000 F)" : "";
+  $("trs").textContent = t ? "ℹ️ Transport de Bonoua à la gare de Bassam (Treichville) : 1 000 F par sac, non inclus dans ce total." : "";
   $("tot").textContent = fmt(t);
   $("sum").textContent = l.join(" · ");
   var ex = $("dest").value === "France" || $("dest").value === "Autre pays", fr = $("dest").value === "France";
@@ -218,12 +216,11 @@ $("mode").addEventListener("change", function(){
 $("go").addEventListener("click", function(){
   var lignes = [], t = 0;
   LIG.forEach(function(x){var n=qte[x.id]||0; if(n){t+=n*x.p; lignes.push("• "+n+" × "+x.n+" = "+fmt(n*x.p));}});
-  var nsx = $("dest").value==="Bonoua" ? 0 : nbSacs(); if(lignes.length && nsx){var trx = nsx*TR_SAC; t += trx; lignes.push("• Transport Bonoua → Abidjan ("+nsx+" sac"+(nsx>1?"s":"")+") = "+fmt(trx));}
   var ext = $("dest").value === "France" || $("dest").value === "Autre pays", fr = $("dest").value === "France", nom = $("nom").value.trim(), tel = $("tel").value.trim(), liv = $("mode").value === "Livraison", adr = $("adr").value.trim();
   var e = !lignes.length ? "Choisissez au moins un produit." : !nom ? "Entrez votre nom." : !tel ? "Entrez votre numéro de téléphone." : (liv && !adr) ? "Entrez votre adresse de livraison." : "";
     $("err").textContent = e; if(e) return;
   if(WHATSAPP.indexOf("X") > -1){ $("err").textContent = "Le numéro de la boutique n’est pas encore configuré."; return; }
-  var m = "🛒 *Nouvelle commande*\n\n"+lignes.join("\n")+"\n\n*Total : "+fmt(t)+"*\n💰 Dépôt de validation : "+fmt(depot(t).a)+depot(t).x+(fr?"\n✈️ "+expTxt():"")+"\n\n👤 "+nom+"\n📞 "+tel+"\n📦 "+$("mode").value+" ("+$("dest").value+")"+(liv?" – "+adr:"")+"\n💳 "+$("pay").value+($("note").value.trim()?"\n📝 "+$("note").value.trim():"");
+  var m = "🛒 *Nouvelle commande*\n\n"+lignes.join("\n")+"\n\n*Total : "+fmt(t)+"*\nℹ️ Transport Bonoua → gare de Bassam (Treichville) : 1 000 F par sac, non inclus dans le total\n💰 Dépôt de validation : "+fmt(depot(t).a)+depot(t).x+(fr?"\n✈️ "+expTxt():"")+"\n\n👤 "+nom+"\n📞 "+tel+"\n📦 "+$("mode").value+" ("+$("dest").value+")"+(liv?" – "+adr:"")+"\n💳 "+$("pay").value+($("note").value.trim()?"\n📝 "+$("note").value.trim():"");
   var u = "https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(m);
   var w = null; try{ w = window.open(u, "_blank"); }catch(x){}
   var f = $("fb"); f.style.display = "block";
